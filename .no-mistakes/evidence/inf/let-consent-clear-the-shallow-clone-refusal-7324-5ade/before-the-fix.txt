@@ -1,0 +1,18 @@
+## BASE: brief, exact consent
+$ bin/fm-brief.sh y1 mono --mode direct-PR --project <projects>/mono --upstream-consent github.com/acme/mono
+error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate-base> has no readable history, or a shallow clone shares no root commit); fetch full history (git fetch --unshallow) before dispatching publishing work
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## BASE: brief, exact maintainer line
+$ env FM_HOME=<maintainer-home> bin/fm-brief.sh y1 mono --mode direct-PR --project <projects>/mono
+error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate-base> has no readable history, or a shallow clone shares no root commit); fetch full history (git fetch --unshallow) before dispatching publishing work
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <maintainer-home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## BASE: brief, no remote
+$ bin/fm-brief.sh y1 noremote --mode direct-PR --project <projects>/noremote
+error: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate-base> has no readable history, or a shallow clone shares no root commit); fetch full history (git fetch --unshallow) before dispatching publishing work
+error: to let this home publish to that repository, write 'maintainer <host>/<owner>/<repo>' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent <host>/<owner>/<repo> for this one task with the captain's explicit approval
+[exit 1, expected 1]
+

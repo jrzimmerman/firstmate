@@ -1,0 +1,61 @@
+## brief, shallow, no grant (direct-PR)
+$ bin/fm-brief.sh z1 mono --mode direct-PR --project <projects>/mono
+error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## brief, shallow, no grant (no-mistakes)
+$ bin/fm-brief.sh z1 mono --mode no-mistakes --project <projects>/mono
+error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## brief, shallow, consent naming another repo
+$ bin/fm-brief.sh z1 mono --mode direct-PR --project <projects>/mono --upstream-consent github.com/acme/monorepo
+error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## brief, shallow, exact consent
+$ bin/fm-brief.sh z9 mono --mode direct-PR --project <projects>/mono --upstream-consent github.com/acme/mono
+scaffolded: <home>/data/z9/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0, expected 0]
+
+## brief, no remote, consent
+$ bin/fm-brief.sh z1 noremote --mode direct-PR --project <projects>/noremote --upstream-consent github.com/acme/mono
+error: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1, expected 1]
+
+## brief, local-path target
+$ bin/fm-brief.sh z1 localpath --mode direct-PR --project <projects>/localpath
+error: cannot determine whether <projects>/localpath shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for path:<local-remotes>/acme_mono.git
+[exit 1, expected 1]
+
+## brief, ~user target
+$ bin/fm-brief.sh z1 tilde --mode direct-PR --project <projects>/tilde
+error: cannot determine whether <projects>/tilde shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~lab/repo
+[exit 1, expected 1]
+
+## brief, firstmate itself, no grant
+$ bin/fm-brief.sh z1 firstmate --mode direct-PR --project <projects>/firstmate
+error: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
+error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## brief, firstmate itself, other consent
+$ bin/fm-brief.sh z1 firstmate --mode direct-PR --project <projects>/firstmate --upstream-consent github.com/acme/mono
+error: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
+error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## brief, firstmate itself, exact consent
+$ bin/fm-brief.sh z8 firstmate --mode direct-PR --project <projects>/firstmate --upstream-consent github.com/kunchenguid/firstmate
+scaffolded: <home>/data/z8/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0, expected 0]
+
+## brief, maintainer of another repo on firstmate
+$ env FM_HOME=<maintainer-home> bin/fm-brief.sh z1 firstmate --mode direct-PR --project <projects>/firstmate
+error: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
+error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <maintainer-home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
+[exit 1, expected 1]
+

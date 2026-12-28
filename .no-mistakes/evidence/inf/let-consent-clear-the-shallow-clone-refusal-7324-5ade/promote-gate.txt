@@ -1,0 +1,59 @@
+## scout spawn
+$ bin/fm-spawn.sh s1 <projects>/mono --scout --backend tmux --harness sh -c "echo CREW-RUNNING; exec sleep 900"
+spawned s1 harness=sh kind=scout window=firstmate:fm-s1 worktree=<user-home>/.treehouse/mono-759af5/4/mono
+[exit 0, expected 0]
+
+## promote, no grant
+$ bin/fm-promote.sh s1 --mode direct-PR --yolo off
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  4 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+error: promotion refused for s1: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## promote, consent naming another repo
+$ bin/fm-promote.sh s1 --mode direct-PR --yolo off --upstream-consent github.com/acme/monorepo
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+error: promotion refused for s1: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1, expected 1]
+
+## promote, ~user target
+$ bin/fm-promote.sh s1 --mode direct-PR --yolo off
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+error: promotion refused for s1: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~lab/repo
+[exit 1, expected 1]
+
+## promote, no remote, with consent
+$ bin/fm-promote.sh s1 --mode direct-PR --yolo off --upstream-consent github.com/acme/mono
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+error: promotion refused for s1: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/mono)
+[exit 1, expected 1]
+
+kind=scout
+## promote, exact consent
+$ bin/fm-promote.sh s1 --mode direct-PR --yolo off --upstream-consent github.com/acme/mono
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home>/data/projects.md; defaulting mono to no-mistakes off
+promoted s1 to ship mode=direct-PR yolo=off (teardown protection restored)
+wrote ship instructions for mode=direct-PR: <home>/data/s1/ship-instructions.md
+next: FM_HOME=<home> bin/fm-send.sh fm-s1 "$(cat <home>/data/s1/ship-instructions.md)"
+[exit 0, expected 0]
+
+kind=ship
+mode=direct-PR
+upstream_consent=github.com/acme/mono
