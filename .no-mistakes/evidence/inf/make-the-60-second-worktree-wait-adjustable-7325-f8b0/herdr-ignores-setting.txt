@@ -1,0 +1,27 @@
+herdr session fm-lab-wtwait-26602-14536
+--- control: same home, tmux backend
+$ config/worktree-wait: abc
+$ fm-spawn.sh control-tmux <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.luUFIJ
+error: config/worktree-wait must be a positive integer of seconds (at most 9 digits), got 'abc'
+exit=1 elapsed=0s
+meta: 
+meta: none
+windows: primary:zsh 
+slots: 0
+
+--- herdr backend, same invalid file
+$ config/worktree-wait: abc
+$ fm-spawn.sh herdr-ignores <project> --scout --harness 'sleep 900' --backend herdr
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.luUFIJ
+warning: herdr presentation parent is absent or ambiguous; using the ordinary flat layout without projection
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.luUFIJ/pool/.treehouse/big-d0d9df/1/big. Run 'treehouse return /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.luUFIJ/pool/.treehouse/big-d0d9df/1/big' to release it.
+spawned herdr-ignores harness=sleep kind=scout window=fm-lab-wtwait-26602-14536:w1:p2 worktree=/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.luUFIJ/pool/.treehouse/big-d0d9df/1/big
+exit=0 elapsed=4s
+meta: worktree=/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.luUFIJ/pool/.treehouse/big-d0d9df/1/big backend=herdr 
+windows: primary:zsh 
+slots: 1
+
+herdr teardown exit=0
+lab removed

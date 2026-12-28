@@ -1,0 +1,101 @@
+LAB=/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+$ config/worktree-wait: absent
+$ fm-spawn.sh quick-default <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+spawned quick-default harness=sleep kind=scout window=primary:fm-quick-default worktree=/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr/pool/.treehouse/big-54041d/1/big
+exit=0 elapsed=6s
+meta: worktree=/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr/pool/.treehouse/big-54041d/1/big 
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: 0
+$ fm-spawn.sh bad-1 <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a positive integer of seconds (at most 9 digits), got '0'
+exit=1 elapsed=0s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: -3
+$ fm-spawn.sh bad-2 <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a positive integer of seconds (at most 9 digits), got '-3'
+exit=1 elapsed=1s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: abc
+$ fm-spawn.sh bad-3 <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a positive integer of seconds (at most 9 digits), got 'abc'
+exit=1 elapsed=1s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: ''
+$ fm-spawn.sh bad-4 <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a positive integer of seconds (at most 9 digits), got ''
+exit=1 elapsed=0s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: 1\ 2
+$ fm-spawn.sh bad-5 <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a positive integer of seconds (at most 9 digits), got '1 2'
+exit=1 elapsed=1s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: 1234567890
+$ fm-spawn.sh bad-6 <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a positive integer of seconds (at most 9 digits), got '1234567890'
+exit=1 elapsed=0s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: drwxr-xr-x@ 2 user  staff  64 Dec 28 16:24 /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr/config/worktree-wait
+$ fm-spawn.sh shape-dir <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a readable regular file holding a positive integer of seconds
+exit=1 elapsed=1s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: lrwxr-xr-x@ 1 user  staff  78 Dec 28 16:24 /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr/config/worktree-wait -> /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr/missing
+$ fm-spawn.sh shape-dangling <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a readable regular file holding a positive integer of seconds
+exit=1 elapsed=0s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+$ config/worktree-wait: ----------  1 user  staff  3 Dec 28 16:24 /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr/config/worktree-wait
+$ fm-spawn.sh shape-unreadable <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.F05yPr
+error: config/worktree-wait must be a readable regular file holding a positive integer of seconds
+exit=1 elapsed=0s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-quick-default 
+slots: 1
+
+lab removed

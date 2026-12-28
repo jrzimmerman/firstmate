@@ -1,0 +1,12 @@
+# real treehouse, new pool slot whose post-checkout hook takes 30s
+$ config/worktree-wait: 5
+$ fm-spawn.sh short-5 <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.8FGJ90
+error: treehouse get did not enter an isolated worktree within 5s (last seen '/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.8FGJ90/projects/big': it is the spawning project itself; spawning project '/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.8FGJ90/projects/big'); inspect window primary:fm-short-5
+exit=1 elapsed=7s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-short-5 
+slots: 1
+
+lab removed

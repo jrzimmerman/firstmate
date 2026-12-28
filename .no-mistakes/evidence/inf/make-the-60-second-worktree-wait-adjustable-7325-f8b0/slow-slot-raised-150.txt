@@ -1,0 +1,11 @@
+# real treehouse, new pool slot whose post-checkout hook takes 75s
+$ config/worktree-wait: 150
+$ fm-spawn.sh slow-raised <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.CMfjDw
+spawned slow-raised harness=sleep kind=scout window=primary:fm-slow-raised worktree=/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.CMfjDw/pool/.treehouse/big-d313f6/1/big
+exit=0 elapsed=81s
+meta: worktree=/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.CMfjDw/pool/.treehouse/big-d313f6/1/big 
+windows: primary:zsh primary:fm-slow-raised 
+slots: 1
+
+lab removed

@@ -1,0 +1,17 @@
+# real tmux/sleep behind pass-through logging wrappers; slot takes 20s
+$ config/worktree-wait: 1
+$ fm-spawn.sh count-1 <project> --scout --harness 'sleep 900' --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.rG4cr8
+error: treehouse get did not enter an isolated worktree within 1s (last seen '/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.rG4cr8/projects/big': it is the spawning project itself; spawning project '/private/var/folders/rm/y8k0bw_x3qs_66fwtm0rbmn40000gn/T/fm-lab.rG4cr8/projects/big'); inspect window primary:fm-count-1
+exit=1 elapsed=2s
+meta: 
+meta: none
+windows: primary:zsh primary:fm-count-1 
+slots: 1
+
+--- calls from 'treehouse get' onward
+treehouse get sent
+pane read
+sleep 1
+pane read
+lab removed
