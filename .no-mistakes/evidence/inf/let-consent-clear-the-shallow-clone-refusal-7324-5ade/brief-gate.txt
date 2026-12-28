@@ -1,61 +1,84 @@
-## brief, shallow, no grant (direct-PR)
-$ bin/fm-brief.sh z1 mono --mode direct-PR --project <projects>/mono
-error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
-error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
-[exit 1, expected 1]
+=== BEFORE THE CHANGE (base commit): exact consent on an unrelated shallow clone
 
-## brief, shallow, no grant (no-mistakes)
-$ bin/fm-brief.sh z1 mono --mode no-mistakes --project <projects>/mono
-error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
-error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
-[exit 1, expected 1]
+$ <base-firstmate>/bin/fm-brief.sh old-a mono --project <project>/mono --mode direct-PR --upstream-consent github.com/octocat/hello-world
+error: cannot determine whether <project>/mono shares firstmate's history (the code root <base-firstmate> has no readable history, or a shallow clone shares no root commit); fetch full history (git fetch --unshallow) before dispatching publishing work
+error: to let this home publish to github.com/octocat/hello-world, write 'maintainer github.com/octocat/hello-world' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/octocat/hello-world for this one task with the captain's explicit approval
+[exit 1]
 
-## brief, shallow, consent naming another repo
-$ bin/fm-brief.sh z1 mono --mode direct-PR --project <projects>/mono --upstream-consent github.com/acme/monorepo
-error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
-error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
-[exit 1, expected 1]
+=== AFTER THE CHANGE
+--- no grant
 
-## brief, shallow, exact consent
-$ bin/fm-brief.sh z9 mono --mode direct-PR --project <projects>/mono --upstream-consent github.com/acme/mono
-scaffolded: <home>/data/z9/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
-[exit 0, expected 0]
+$ bin/fm-brief.sh b-none mono --project <project>/mono --mode direct-PR
+error: cannot determine whether <project>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/octocat/hello-world
+error: to let this home publish to github.com/octocat/hello-world, write 'maintainer github.com/octocat/hello-world' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/octocat/hello-world for this one task with the captain's explicit approval
+[exit 1]
+--- consent naming another repository
 
-## brief, no remote, consent
-$ bin/fm-brief.sh z1 noremote --mode direct-PR --project <projects>/noremote --upstream-consent github.com/acme/mono
-error: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
-[exit 1, expected 1]
+$ bin/fm-brief.sh b-wrong mono --project <project>/mono --mode direct-PR --upstream-consent github.com/kunchenguid/firstmate
+error: cannot determine whether <project>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/octocat/hello-world
+error: to let this home publish to github.com/octocat/hello-world, write 'maintainer github.com/octocat/hello-world' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/octocat/hello-world for this one task with the captain's explicit approval
+[exit 1]
+--- exact consent, mixed case
 
-## brief, local-path target
-$ bin/fm-brief.sh z1 localpath --mode direct-PR --project <projects>/localpath
-error: cannot determine whether <projects>/localpath shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for path:<local-remotes>/acme_mono.git
-[exit 1, expected 1]
+$ bin/fm-brief.sh b-ok mono --project <project>/mono --mode direct-PR --upstream-consent GitHub.com/octocat/Hello-World
+scaffolded: <home>/data/b-ok/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+--- no remote, even with consent
 
-## brief, ~user target
-$ bin/fm-brief.sh z1 tilde --mode direct-PR --project <projects>/tilde
-error: cannot determine whether <projects>/tilde shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~lab/repo
-[exit 1, expected 1]
+$ bin/fm-brief.sh b-noremote none --project <project>/none --mode direct-PR --upstream-consent github.com/octocat/hello-world
+error: cannot determine whether <project>/none shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <project>/none)
+[exit 1]
+--- local-path target: no remedy expected
 
-## brief, firstmate itself, no grant
-$ bin/fm-brief.sh z1 firstmate --mode direct-PR --project <projects>/firstmate
+$ bin/fm-brief.sh b-local local --project <project>/local --mode direct-PR
+error: cannot determine whether <project>/local shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for path:<project>/orphan
+[exit 1]
+--- target with ~ : no remedy expected
+
+$ bin/fm-brief.sh b-tilde tilde --project <project>/tilde --mode direct-PR
+error: cannot determine whether <project>/tilde shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~user/repo
+[exit 1]
+--- full-history unrelated project, no grant needed
+
+$ bin/fm-brief.sh b-full full --project <project>/full --mode direct-PR
+scaffolded: <home>/data/b-full/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+--- shallow firstmate clone, no grant
+
+$ bin/fm-brief.sh b-fms fmshallow --project <project>/fmshallow --mode direct-PR
+error: cannot determine whether <project>/fmshallow shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
+error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
+[exit 1]
+--- shallow firstmate clone, consent for an unrelated repo
+
+$ bin/fm-brief.sh b-fms2 fmshallow --project <project>/fmshallow --mode direct-PR --upstream-consent github.com/octocat/hello-world
+error: cannot determine whether <project>/fmshallow shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
+error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
+[exit 1]
+--- firstmate's own repository, no grant
+
+$ bin/fm-brief.sh b-self firstmate --project <firstmate> --mode direct-PR
 error: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
 error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
-[exit 1, expected 1]
+[exit 1]
+--- firstmate's own repository, consent for another repo
 
-## brief, firstmate itself, other consent
-$ bin/fm-brief.sh z1 firstmate --mode direct-PR --project <projects>/firstmate --upstream-consent github.com/acme/mono
+$ bin/fm-brief.sh b-self2 firstmate --project <firstmate> --mode direct-PR --upstream-consent github.com/octocat/hello-world
 error: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
 error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
-[exit 1, expected 1]
+[exit 1]
+--- firstmate's own repository, exact consent
 
-## brief, firstmate itself, exact consent
-$ bin/fm-brief.sh z8 firstmate --mode direct-PR --project <projects>/firstmate --upstream-consent github.com/kunchenguid/firstmate
-scaffolded: <home>/data/z8/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
-[exit 0, expected 0]
+$ bin/fm-brief.sh b-self3 firstmate --project <firstmate> --mode direct-PR --upstream-consent github.com/kunchenguid/firstmate
+scaffolded: <home>/data/b-self3/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+--- maintainer line: another repository, then exact
 
-## brief, maintainer of another repo on firstmate
-$ env FM_HOME=<maintainer-home> bin/fm-brief.sh z1 firstmate --mode direct-PR --project <projects>/firstmate
-error: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
-error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <maintainer-home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
-[exit 1, expected 1]
+$ bin/fm-brief.sh b-m1 mono --project <project>/mono --mode direct-PR
+error: cannot determine whether <project>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/octocat/hello-world
+error: to let this home publish to github.com/octocat/hello-world, write 'maintainer github.com/octocat/hello-world' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/octocat/hello-world for this one task with the captain's explicit approval
+[exit 1]
 
+$ bin/fm-brief.sh b-m2 mono --project <project>/mono --mode direct-PR
+scaffolded: <home>/data/b-m2/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]

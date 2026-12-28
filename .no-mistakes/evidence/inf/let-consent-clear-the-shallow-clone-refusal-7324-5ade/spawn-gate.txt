@@ -1,75 +1,60 @@
-## spawn, mono, no grant
-$ bin/fm-spawn.sh g-mono <projects>/mono --mode direct-PR --yolo off --backend tmux --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-error: spawn refused for g-mono: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
-error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
-[exit 1, expected 1]
+=== SPAWN
+--- no grant
 
-## spawn, noremote, no grant
-$ bin/fm-spawn.sh g-noremote <projects>/noremote --mode direct-PR --yolo off --backend tmux --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-error: spawn refused for g-noremote: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
-[exit 1, expected 1]
+$ bin/fm-spawn.sh s-none <project>/mono --mode direct-PR --yolo off --backend tmux --harness sh -c "echo LAB-WORKER-STARTED; pwd; sleep 900"
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <home>
+error: spawn refused for s-none: cannot determine whether <project>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/octocat/hello-world
+error: to let this home publish to github.com/octocat/hello-world, write 'maintainer github.com/octocat/hello-world' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/octocat/hello-world for this one task with the captain's explicit approval
+[exit 1]
+task record: none
+--- consent for another repository
 
-## spawn, localpath, no grant
-$ bin/fm-spawn.sh g-localpath <projects>/localpath --mode direct-PR --yolo off --backend tmux --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-error: spawn refused for g-localpath: cannot determine whether <projects>/localpath shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for path:<local-remotes>/acme_mono.git
-[exit 1, expected 1]
+$ bin/fm-spawn.sh s-wrong <project>/mono --mode direct-PR --yolo off --backend tmux --harness sh -c "echo LAB-WORKER-STARTED; pwd; sleep 900" --upstream-consent github.com/acme/other
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <home>
+error: spawn refused for s-wrong: cannot determine whether <project>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/octocat/hello-world
+error: to let this home publish to github.com/octocat/hello-world, write 'maintainer github.com/octocat/hello-world' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/octocat/hello-world for this one task with the captain's explicit approval
+[exit 1]
+task record: none
+--- no remote, with consent
 
-## spawn, tilde, no grant
-$ bin/fm-spawn.sh g-tilde <projects>/tilde --mode direct-PR --yolo off --backend tmux --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-error: spawn refused for g-tilde: cannot determine whether <projects>/tilde shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~lab/repo
-[exit 1, expected 1]
+$ bin/fm-spawn.sh s-noremote <project>/none --mode direct-PR --yolo off --backend tmux --harness sh -c "echo LAB-WORKER-STARTED; pwd; sleep 900" --upstream-consent github.com/octocat/hello-world
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <home>
+error: spawn refused for s-noremote: cannot determine whether <project>/none shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <project>/none)
+[exit 1]
+task record: none
+--- target no grant can name
 
-## spawn, firstmate, no grant
-$ bin/fm-spawn.sh g-firstmate <projects>/firstmate --mode direct-PR --yolo off --backend tmux --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-error: spawn refused for g-firstmate: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
+$ bin/fm-spawn.sh s-tilde <project>/tilde --mode direct-PR --yolo off --backend tmux --harness sh -c "echo LAB-WORKER-STARTED; pwd; sleep 900"
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <home>
+error: spawn refused for s-tilde: cannot determine whether <project>/tilde shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~user/repo
+[exit 1]
+task record: none
+--- firstmate's own repository, no grant
+
+$ bin/fm-spawn.sh s-self <firstmate> --mode direct-PR --yolo off --backend tmux --harness sh -c "echo LAB-WORKER-STARTED; pwd; sleep 900"
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <home>
+error: spawn refused for s-self: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
 error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
-[exit 1, expected 1]
+[exit 1]
+--- exact consent
 
-## spawn, mono, consent naming another repo
-$ bin/fm-spawn.sh g-wrong <projects>/mono --mode direct-PR --yolo off --backend tmux --upstream-consent github.com/acme/monorepo --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-error: spawn refused for g-wrong: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
-error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
-[exit 1, expected 1]
+$ bin/fm-spawn.sh s-ok <project>/mono --mode direct-PR --yolo off --backend tmux --harness sh -c "echo LAB-WORKER-STARTED; pwd; sleep 900" --upstream-consent github.com/octocat/hello-world
+fm-gate-refuse: gate agent lifecycle permitted only against lab home <home>
+notice: s-ok ships mode=direct-PR while the standing posture for mono is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+spawned s-ok harness=sh kind=ship mode=direct-PR yolo=off window=firstmate:fm-s-ok worktree=<pool>/.treehouse/mono-cbcf19/1/mono
+[exit 0]
+task record: written
 
-## spawn, no remote, with consent
-$ bin/fm-spawn.sh g-nrc <projects>/noremote --mode direct-PR --yolo off --backend tmux --upstream-consent github.com/acme/mono --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-error: spawn refused for g-nrc: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
-[exit 1, expected 1]
-
-## spawn, firstmate itself, maintainer of another repo
-$ env FM_HOME=<maintainer-home> bin/fm-spawn.sh g-mw <projects>/firstmate --mode direct-PR --yolo off --backend tmux --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-error: spawn refused for g-mw: this home runs as firstmate user/operator and holds no publication authority for github.com/kunchenguid/firstmate
-error: to let this home publish to github.com/kunchenguid/firstmate, write 'maintainer github.com/kunchenguid/firstmate' into <maintainer-home>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/kunchenguid/firstmate for this one task with the captain's explicit approval
-[exit 1, expected 1]
-
-## spawn, mono, exact consent, no-mistakes mode
-$ bin/fm-spawn.sh n1 <projects>/mono --mode no-mistakes --yolo off --backend tmux --upstream-consent github.com/acme/mono --harness sh -c "echo CREW-RUNNING; exec sleep 900"
-spawned n1 harness=sh kind=ship mode=no-mistakes yolo=off window=firstmate:fm-n1 worktree=<user-home>/.treehouse/mono-759af5/3/mono
-[exit 0, expected 0]
-
-## task records of launched tasks (a1 = consent direct-PR, m1 = maintainer line, n1 = consent no-mistakes, f1 = ordinary full clone, no grant)
-spawned a1 harness=sh kind=ship mode=direct-PR yolo=off window=firstmate:fm-a1 worktree=<user-home>/.treehouse/mono-759af5/1/mono
-rc=0
-spawned m1 harness=sh kind=ship mode=direct-PR yolo=off window=firstmate:fm-m1 worktree=<user-home>/.treehouse/mono-759af5/2/mono
-rc=0
-spawned f1 harness=sh kind=ship mode=direct-PR yolo=off window=firstmate:fm-f1 worktree=<user-home>/.treehouse/full-759af5/1/full
-rc=0
-<home>/state/a1.meta:project=<projects>/mono
-<home>/state/a1.meta:mode=direct-PR
-<home>/state/a1.meta:upstream_consent=github.com/acme/mono
-<home>/state/n1.meta:project=<projects>/mono
-<home>/state/n1.meta:mode=no-mistakes
-<home>/state/n1.meta:upstream_consent=github.com/acme/mono
-<home>/state/f1.meta:project=<projects>/full
-<home>/state/f1.meta:mode=direct-PR
-<maintainer-home>/state/m1.meta:project=<projects>/mono
-<maintainer-home>/state/m1.meta:mode=direct-PR
-no task record exists for any refused spawn
-zsh
-fm-a1
-fm-f1
-fm-m1
-fm-n1
-pane fm-a1: CREW-RUNNING
-pane fm-m1: CREW-RUNNING
-pane fm-n1: CREW-RUNNING
+$ grep -E ^(kind|mode|project|worktree|upstream_consent)= <home>/state/s-ok.meta
+worktree=<pool>/.treehouse/mono-cbcf19/1/mono
+project=<project>/mono
+kind=ship
+mode=direct-PR
+upstream_consent=github.com/octocat/hello-world
+[exit 0]
+tmux windows and worker pane:
+firstmate:0: zsh* (1 panes) [80x24] 
+firstmate:1: fm-s-ok (1 panes) [80x24] 
+worker output (pane tail):
+LAB-WORKER-STARTED
+<pool>/.treehouse/mono-cbcf19/1/mono
