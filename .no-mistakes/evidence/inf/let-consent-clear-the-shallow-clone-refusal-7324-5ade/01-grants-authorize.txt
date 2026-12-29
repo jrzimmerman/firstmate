@@ -1,0 +1,81 @@
+Real fm-brief/fm-spawn/fm-promote against disposable lab homes, a private tmux server and a real treehouse pool. Paths are placeholders; supervision banners removed. The worker command is a harmless shell one-liner; github.com fetches are served from local fixture repositories.
+
+### BEFORE (base commit): exact consent on an unrelated shallow clone
+$ FM_HOME=<home-base> bin/fm-brief.sh b1 mono --mode direct-PR --upstream-consent github.com/acme/mono
+scaffolded: <home-base>/data/b1/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+$ FM_HOME=<home-base> <base-checkout>/bin/fm-spawn.sh b1 <projects>/mono --mode direct-PR --yolo off --upstream-consent github.com/acme/mono --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for b1: cannot determine whether <projects>/mono shares firstmate's history (the code root <base-checkout> has no readable history, or a shallow clone shares no root commit); fetch full history (git fetch --unshallow) before dispatching publishing work
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-base>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+no task record written
+
+### AFTER: same project, same consent
+$ FM_HOME=<home-user> <firstmate>/bin/fm-spawn.sh s1 <projects>/mono --mode direct-PR --yolo off --upstream-consent github.com/acme/mono --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+notice: s1 ships mode=direct-PR while the standing posture for mono is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+spawned s1 harness=sh kind=ship mode=direct-PR yolo=off window=firstmate:fm-s1 worktree=<worktree>
+[exit 0]
+
+task record:
+window=firstmate:fm-s1
+project=<projects>/mono
+kind=ship
+mode=direct-PR
+upstream_consent=github.com/acme/mono
+worker pane:
+WORKER-LAUNCHED
+
+### AFTER: maintainer line instead of consent
+$ FM_HOME=<home-maint> bin/fm-brief.sh m1 mono --mode direct-PR --project <projects>/mono
+scaffolded: <home-maint>/data/m1/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+$ FM_HOME=<home-maint> <firstmate>/bin/fm-spawn.sh m1 <projects>/mono --mode direct-PR --yolo off --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+notice: m1 ships mode=direct-PR while the standing posture for mono is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+spawned m1 harness=sh kind=ship mode=direct-PR yolo=off window=firstmate:fm-m1 worktree=<worktree>
+[exit 0]
+
+task record:
+window=firstmate:fm-m1
+project=<projects>/mono
+kind=ship
+mode=direct-PR
+worker pane:
+WORKER-LAUNCHED
+
+### Control: full-history unrelated project needs no grant
+$ FM_HOME=<home-user> bin/fm-brief.sh f1 full --mode direct-PR --project <projects>/full
+scaffolded: <home-user>/data/f1/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+$ FM_HOME=<home-user> <firstmate>/bin/fm-spawn.sh f1 <projects>/full --mode direct-PR --yolo off --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+notice: f1 ships mode=direct-PR while the standing posture for full is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+spawned f1 harness=sh kind=ship mode=direct-PR yolo=off window=firstmate:fm-f1 worktree=<worktree>
+[exit 0]
+
+task record:
+window=firstmate:fm-f1
+project=<projects>/full
+kind=ship
+mode=direct-PR
+worker pane:
+WORKER-LAUNCHED
+
+### promotion with exact consent
+$ FM_HOME=<home-user> bin/fm-brief.sh t18-b x --mode direct-PR --project <projects>/mono --upstream-consent github.com/acme/mono
+scaffolded: <home-user>/data/t18-b/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+no task record written
+$ FM_HOME=<home-user> bin/fm-promote.sh t18-p --mode direct-PR --yolo off --upstream-consent github.com/acme/mono
+warn: no registry at <home-user>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home-user>/data/projects.md; defaulting mono to no-mistakes off
+promoted t18-p to ship mode=direct-PR yolo=off (teardown protection restored)
+wrote ship instructions for mode=direct-PR: <home-user>/data/t18-p/ship-instructions.md
+next: FM_HOME=<home-user> bin/fm-send.sh fm-t18-p "$(cat <home-user>/data/t18-p/ship-instructions.md)"
+[exit 0]
+
+record after promote: kind=ship upstream_consent=github.com/acme/mono 
+

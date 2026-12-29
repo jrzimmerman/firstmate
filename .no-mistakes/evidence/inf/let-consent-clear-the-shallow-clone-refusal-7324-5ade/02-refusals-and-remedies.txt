@@ -1,0 +1,165 @@
+Real fm-brief/fm-spawn/fm-promote against disposable lab homes, a private tmux server and a real treehouse pool. Paths are placeholders; supervision banners removed. The worker command is a harmless shell one-liner; github.com fetches are served from local fixture repositories.
+
+### no grant, shallow unrelated project
+$ FM_HOME=<home-user> bin/fm-brief.sh t10-b x --mode direct-PR --project <projects>/mono
+error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-user>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+$ FM_HOME=<home-user> timeout 50 bin/fm-spawn.sh t10 <projects>/mono --mode direct-PR --yolo off --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for t10: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-user>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+no task record written
+$ FM_HOME=<home-user> bin/fm-promote.sh t10-p --mode direct-PR --yolo off
+warn: no registry at <home-user>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home-user>/data/projects.md; defaulting mono to no-mistakes off
+error: promotion refused for t10-p: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-user>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+record after promote: kind=scout 
+
+### consent for another repository
+$ FM_HOME=<home-user> bin/fm-brief.sh t11-b x --mode direct-PR --project <projects>/mono --upstream-consent github.com/acme/mono2
+error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-user>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+$ FM_HOME=<home-user> bin/fm-promote.sh t11-p --mode direct-PR --yolo off --upstream-consent github.com/acme/mono2
+warn: no registry at <home-user>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home-user>/data/projects.md; defaulting mono to no-mistakes off
+error: promotion refused for t11-p: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-user>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+record after promote: kind=scout 
+
+### maintainer line for another repository
+$ FM_HOME=<home-other> bin/fm-brief.sh t12-b x --mode direct-PR --project <projects>/mono
+error: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-other>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+$ FM_HOME=<home-other> timeout 50 bin/fm-spawn.sh t12 <projects>/mono --mode direct-PR --yolo off --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for t12: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-other>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+no task record written
+$ FM_HOME=<home-other> bin/fm-promote.sh t12-p --mode direct-PR --yolo off
+warn: no registry at <home-other>/data/projects.md; defaulting mono to no-mistakes off
+warn: no registry at <home-other>/data/projects.md; defaulting mono to no-mistakes off
+error: promotion refused for t12-p: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-other>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+record after promote: kind=scout 
+
+### no remote, no grant
+$ FM_HOME=<home-user> bin/fm-brief.sh t13-b x --mode direct-PR --project <projects>/noremote
+error: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+$ FM_HOME=<home-user> bin/fm-promote.sh t13-p --mode direct-PR --yolo off
+warn: no registry at <home-user>/data/projects.md; defaulting noremote to no-mistakes off
+warn: no registry at <home-user>/data/projects.md; defaulting noremote to no-mistakes off
+error: promotion refused for t13-p: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+record after promote: kind=scout 
+
+### no remote, consent supplied
+$ FM_HOME=<home-user> bin/fm-brief.sh t14-b x --mode direct-PR --project <projects>/noremote --upstream-consent github.com/acme/mono
+error: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+$ FM_HOME=<home-user> bin/fm-promote.sh t14-p --mode direct-PR --yolo off --upstream-consent github.com/acme/mono
+warn: no registry at <home-user>/data/projects.md; defaulting noremote to no-mistakes off
+warn: no registry at <home-user>/data/projects.md; defaulting noremote to no-mistakes off
+error: promotion refused for t14-p: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+record after promote: kind=scout 
+
+### no remote, maintainer line present
+$ FM_HOME=<home-maint> bin/fm-brief.sh t15-b x --mode direct-PR --project <projects>/noremote
+error: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+$ FM_HOME=<home-maint> timeout 50 bin/fm-spawn.sh t15 <projects>/noremote --mode direct-PR --yolo off --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for t15: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+no task record written
+$ FM_HOME=<home-maint> bin/fm-promote.sh t15-p --mode direct-PR --yolo off
+warn: no registry at <home-maint>/data/projects.md; defaulting noremote to no-mistakes off
+warn: no registry at <home-maint>/data/projects.md; defaulting noremote to no-mistakes off
+error: promotion refused for t15-p: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+record after promote: kind=scout 
+
+### target is a local path no grant can name
+$ FM_HOME=<home-user> bin/fm-brief.sh t16-b x --mode direct-PR --project <projects>/localorigin
+error: cannot determine whether <projects>/localorigin shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for path:<local-src>
+[exit 1]
+
+$ FM_HOME=<home-user> bin/fm-promote.sh t16-p --mode direct-PR --yolo off
+warn: no registry at <home-user>/data/projects.md; defaulting localorigin to no-mistakes off
+warn: no registry at <home-user>/data/projects.md; defaulting localorigin to no-mistakes off
+error: promotion refused for t16-p: cannot determine whether <projects>/localorigin shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for path:<local-src>
+[exit 1]
+
+record after promote: kind=scout 
+
+### target contains ~ which no grant can name
+$ FM_HOME=<home-user> bin/fm-brief.sh t17-b x --mode direct-PR --project <projects>/tilde
+error: cannot determine whether <projects>/tilde shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~user/repo
+[exit 1]
+
+$ FM_HOME=<home-user> bin/fm-promote.sh t17-p --mode direct-PR --yolo off
+warn: no registry at <home-user>/data/projects.md; defaulting tilde to no-mistakes off
+warn: no registry at <home-user>/data/projects.md; defaulting tilde to no-mistakes off
+error: promotion refused for t17-p: cannot determine whether <projects>/tilde shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~user/repo
+[exit 1]
+
+record after promote: kind=scout 
+
+### consent for another repository (spawn)
+$ FM_HOME=<home-xt11> <firstmate>/bin/fm-spawn.sh t11 <projects>/mono --mode direct-PR --yolo off --upstream-consent github.com/acme/mono2 --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for t11: cannot determine whether <projects>/mono shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for github.com/acme/mono
+error: to let this home publish to github.com/acme/mono, write 'maintainer github.com/acme/mono' into <home-xt11>/config/firstmate-role (docs/configuration.md "Firstmate role"), or pass --upstream-consent github.com/acme/mono for this one task with the captain's explicit approval
+[exit 1]
+
+no task record written
+
+### no remote, no grant (spawn)
+$ FM_HOME=<home-xt13> <firstmate>/bin/fm-spawn.sh t13 <projects>/noremote --mode direct-PR --yolo off --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for t13: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+no task record written
+
+### no remote, consent supplied (spawn)
+$ FM_HOME=<home-xt14> <firstmate>/bin/fm-spawn.sh t14 <projects>/noremote --mode direct-PR --yolo off --upstream-consent github.com/acme/mono --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for t14: cannot determine whether <projects>/noremote shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow), but no publication target can be determined (no upstream, github, or origin remote on <projects>/noremote)
+[exit 1]
+
+no task record written
+
+### target is a local path no grant can name (spawn)
+$ FM_HOME=<home-xt16> <firstmate>/bin/fm-spawn.sh t16 <projects>/localorigin --mode direct-PR --yolo off --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for t16: cannot determine whether <projects>/localorigin shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for path:<local-src>
+[exit 1]
+
+no task record written
+
+### target contains ~ which no grant can name (spawn)
+$ FM_HOME=<home-xt17> <firstmate>/bin/fm-spawn.sh t17 <projects>/tilde --mode direct-PR --yolo off --harness sh -c 'echo WORKER-LAUNCHED; exec sleep 600'
+error: spawn refused for t17: cannot determine whether <projects>/tilde shares firstmate's history (the code root <firstmate> has no readable history, or a shallow clone shares no root commit), so publishing needs an explicit grant for its target or full history (git fetch --unshallow); this home runs as firstmate user/operator and holds no publication authority for git.sr.ht/~user/repo
+[exit 1]
+
+no task record written
+
